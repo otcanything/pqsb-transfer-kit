@@ -8,6 +8,20 @@ It requires only Python `>= 3.10` and `cryptography>=41.0.0`.
 
 ---
 
+## Frozen L1 Snapshots & Tamper-Proof Audit Evidence (官方冻结快照与不可篡改链上取证入口)
+
+All pinned Bitcoin L1 collection snapshots and triple-locked third-party marketplace forensic proofs (Bitcoin 80-byte PoW block headers + Merkle proofs, DigiCert RFC 3161 `.tsr` PKI timestamps, and Bitcoin Block `#979,323` OpenTimestamps `.ots`) live directly in [`snapshots/`](snapshots/) and [`audits/index-20261213/`](audits/index-20261213/):
+
+| Artifact / 证据项 | Direct Link / 直达路径 | Summary / 核心内容与校验指纹 |
+| :--- | :--- | :--- |
+| **Quantum Foxes Snapshot**<br>量子狐狸 10,000 只冻结快照 | [`snapshots/qsi-official-mint.json`](snapshots/qsi-official-mint.json) | `10,000` verified 62-char `v0_p2wsh` vaults (`#979,014`)<br>`SHA-256: 0babca1c3b21bb3a026459b9469474b49f51843bb005eee91911b59cf889a392` |
+| **Schrödinger's Cats Snapshot**<br>薛定谔的猫 2,100 只冻结快照 | [`snapshots/schrodinger-cats-v1.json`](snapshots/schrodinger-cats-v1.json) | `2,039` compliant vaults + `40` `NON_VAULT` + `21` reserves<br>`SHA-256: aa2067bafc53565a4b4dc59a3b9d0f182fa697666fcdb8975503043d1f64d5ad` |
+| **Forensic Evidence Directory**<br>三重时间锁原始证据目录 (201 文件) | [`audits/index-20261213/`](audits/index-20261213/) | `49` raw SegWit TXs + Merkle proofs + `25` 80B PoW headers + Ord Dropz & UniSat snapshots + `.tsr` + `.ots` |
+| **Structured Audit Report (AI-Ready)**<br>结构化缺陷报告 (可直接丢给 AI 核验) | [`audits/index-20261213/AUDIT_FINDINGS_20261213.json`](audits/index-20261213/AUDIT_FINDINGS_20261213.json) | Exact proof of `40` non-vault mints & L1 sales (`#0161` / `#1626`), `#0576` `i0` vs `i1`, `#0023/#1626` broken `OP_1`, and `983 / 2,100` (`46.81%`) rarity overwrite |
+| **1-Click Offline Verifier**<br>零依赖纯离线一键验真脚本 | [`audits/index-20261213/VERIFY_EVIDENCE.py`](audits/index-20261213/VERIFY_EVIDENCE.py) | Python 3.10+ stdlib only:<br>`python audits/index-20261213/VERIFY_EVIDENCE.py` |
+
+---
+
 ## Features
 
 - **Full `p2wsh-tags` & `p2wsh-pins` Support**: Supports both Espresso PQSB `p2wsh-tags` (levels `64, 72, 77, 79, 80, 85, 87, 88, 93, 95`, ~20× faster unlock search) and legacy `p2wsh-pins` (levels `64, 72, 80, 87, 88, 95`) vaults, witness builders, and deterministic seed derivation.
