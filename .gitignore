@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Never commit generated local vaults, keyrings, or intent reservations
+*.vault.json
+*-vault.json
+vault_*.json
+vector-*.json
+*.otckeyring.json
+*PUBLIC_ADDRESS_POOL*.json
+reservations/

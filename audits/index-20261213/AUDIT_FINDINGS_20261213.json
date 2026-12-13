@@ -1,0 +1,706 @@
+{
+  "audit_date_utc": "2026-12-12T20:28:15Z",
+  "pinned_otcanything_foxes_manifest_sha256": "0babca1c3b21bb3a026459b9469474b49f51843bb005eee91911b59cf889a392",
+  "pinned_otcanything_cats_manifest_sha256": "aa2067bafc53565a4b4dc59a3b9d0f182fa697666fcdb8975503043d1f64d5ad",
+  "otcanything_policy_note": "OTCanything froze schrodinger-cats-v1.json (aa2067ba...) at the close of public minting (2026-12-07, 2,079 public mints): (1) fixed Cat #0576 multi-envelope index from i0 to i1 inside reveal tx ffe72921...94220; (2) isolated #0001-#0021 creator reserves from the public spot orderbook; and (3) verified all 2,079 genesis reveal scripts on Bitcoin L1, permanently marking all 40 non-P2WSH / corrupted-envelope mints (is_quantum_vault=false, NON_VAULT, market_eligible=false) so they can never be listed or sold as Quantum Vault collectibles, without unilaterally reassigning creator-registered IDs (#0023/#0548) to unendorsed third-party re-mints.",
+  "captured_schrodingercats_status_count": 2100,
+  "captured_schrodingercats_status_sha256": "a43f3936bc612665e470a725dcce41585b7d559c6cf776193b5a781fa88e099f",
+  "captured_ord_dropz_inscriptions_count": 2100,
+  "captured_ord_dropz_inscriptions_sha256": "73e3524fd85b392ba5dfe8389aafc2024c47ed77e5c067103ceac2196744035e",
+  "verified_marketplace_indexing_defects": {
+    "defect_1_cat_0576_wrong_multi_envelope_index_i0": {
+      "status_json_576": {
+        "catId": 576,
+        "txid": "ffe72921763a333a6f9f1f974106636b7d9d9a875253806651d7eed68cb94220",
+        "inscriptionId": "ffe72921763a333a6f9f1f974106636b7d9d9a875253806651d7eed68cb94220i0",
+        "confirmedAt": 1796616856738
+      },
+      "ord_dropz_has_wrong_i0": true,
+      "ord_dropz_has_real_i1": false,
+      "i0_body_sha256_cat0558_duplicate": "cfb9932233be5ae0f44b1d5cda22c5f3750c8e57061c68109e73016f194d69c5",
+      "i1_body_sha256_cat0576_real_vault": "6d98bf7519498cc4c3d6bd08c23fcca93275c70db6e60806342eda4708d87f73"
+    },
+    "defect_2_corrupted_missing_op1_nonvaults_admitted_and_traded": {
+      "cat_0023_corrupted_p2wpkh_admitted_on_ord_dropz": true,
+      "cat_0023_corrupted_inscription_id": "26062fec6f4f5171aac2324975f0133420a6c20eb84c179daae3896d100f7f46i0",
+      "cat_0023_valid_p2wsh_remint_onchain_inscription_id": "b37fa772fe58009ccdfe18cc48cda2c84668768d3a5a47cb1b377ae3addec639i0",
+      "cat_0023_valid_p2wsh_remint_present_on_ord_dropz": false,
+      "cat_1626_corrupted_taproot_admitted_on_ord_dropz": true,
+      "cat_1626_corrupted_inscription_id": "19778de393d310266f0d2d5b471b9a95ba2a5b9178d00bae3d78676d5a83f647i0",
+      "cat_1626_onchain_sale_txid": "2854f54117fcd929f9af32b538719df515f5e2b6d147ed99482e341e38b19c41",
+      "cat_1626_onchain_sale_block_height": 979296,
+      "cat_1626_onchain_seller_payout_vout1_sats": 32000
+    },
+    "defect_3_40_genesis_non_vault_mints_admitted_into_quantum_collection": {
+      "official_rule_in_schrodingercats_page_chunk_js": "Ordinary Taproot inscriptions do not qualify.",
+      "total_genesis_non_vault_count": 40,
+      "genesis_script_breakdown": {
+        "v1_p2tr": 37,
+        "v0_p2wpkh": 3,
+        "v0_p2wsh": 0
+      },
+      "admitted_on_ord_dropz_count": 40,
+      "listed_for_sale_on_ord_dropz_at_capture_count": 8,
+      "listed_for_sale_on_ord_dropz_at_capture": [
+        {
+          "cat_id": "0099",
+          "inscription_id": "de9d9b6b789dc91d64551bab6c9bf49ee130bb1c4389f82204908ad2db285cbbi0",
+          "genesis_script_type": "v1_p2tr",
+          "price_sats": 12100,
+          "listing_id": "2761ba75-0e17-4aa4-97d2-e8c8c6ada180",
+          "listed_at": "2026-12-11T07:09:24.975Z"
+        },
+        {
+          "cat_id": "0154",
+          "inscription_id": "6647b8bdc1d64e4a552d3a5a503e84fd8e1a9ff2f4088c704eca0023de81ded7i0",
+          "genesis_script_type": "v1_p2tr",
+          "price_sats": 12600,
+          "listing_id": "4c3fe6a3-5802-4192-ae24-8f56a81cba67",
+          "listed_at": "2026-12-10T19:26:13.152Z"
+        },
+        {
+          "cat_id": "0161",
+          "inscription_id": "6947d05865ccc29b2b25f7b53bace71cbf785bcc7129e4bf4fa0cbbb9a99b5c4i0",
+          "genesis_script_type": "v1_p2tr",
+          "price_sats": 28888,
+          "listing_id": "722539b8-51ca-4fea-8411-f5e47ae0fe8b",
+          "listed_at": "2026-12-09T09:44:31.999Z"
+        },
+        {
+          "cat_id": "1159",
+          "inscription_id": "4aefd3c721f58b0ba63df5fa21f7b6a3afb3b7f28518e7c18ddd4678165907fai0",
+          "genesis_script_type": "v1_p2tr",
+          "price_sats": 40000,
+          "listing_id": "aa38a5c1-5bf0-44d6-97c9-fab196cfb7cd",
+          "listed_at": "2026-12-09T09:23:52.654Z"
+        },
+        {
+          "cat_id": "1352",
+          "inscription_id": "fd9a798783479eceeaa32d9205e7af794ef6ec26d6aaf6db544c138f8a10dd1ei0",
+          "genesis_script_type": "v1_p2tr",
+          "price_sats": 12600,
+          "listing_id": "11077b58-6ecb-42b9-a065-58184c8a8402",
+          "listed_at": "2026-12-10T19:25:52.943Z"
+        },
+        {
+          "cat_id": "1456",
+          "inscription_id": "5919414e64dd3b4c4a238e6b3b4860ab2da500ecbd8a2ae58cdbd78a85bd780ci0",
+          "genesis_script_type": "v1_p2tr",
+          "price_sats": 12000,
+          "listing_id": "56b6ff83-1b90-44f7-97ee-932f43ff2dac",
+          "listed_at": "2026-12-11T07:24:48.367Z"
+        },
+        {
+          "cat_id": "1784",
+          "inscription_id": "a4142c96e3033c983f1aa3d7e6e56876d71dead32384a9cb24f85633477d5c20i0",
+          "genesis_script_type": "v1_p2tr",
+          "price_sats": 84999,
+          "listing_id": "9a822991-c7ed-4c51-b911-477e8e10c74d",
+          "listed_at": "2026-12-09T15:01:20.984Z"
+        },
+        {
+          "cat_id": "2034",
+          "inscription_id": "acfbf26816873b90160698b7ea21492bab51eeebd80c5b6c94687ae75cdbced6i0",
+          "genesis_script_type": "v1_p2tr",
+          "price_sats": 45740,
+          "listing_id": "0a672976-0606-47e1-8769-55aa5a7ce151",
+          "listed_at": "2026-12-08T15:22:40.308Z"
+        }
+      ],
+      "all_40_genesis_non_vault_items": [
+        {
+          "cat_id": "0023",
+          "inscription_id": "26062fec6f4f5171aac2324975f0133420a6c20eb84c179daae3896d100f7f46i0",
+          "reveal_txid": "26062fec6f4f5171aac2324975f0133420a6c20eb84c179daae3896d100f7f46",
+          "block_height": 979093,
+          "genesis_vout0_script_type": "v0_p2wpkh",
+          "genesis_vout0_address": "bc1qyxl3ty8wppfptc97kypxgcqyslcxxu6gvvvlse",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "0028",
+          "inscription_id": "fd2299f68b7491fc037a8234c38bf9e8027465fd908d8c31d1a251dc80523ed3i0",
+          "reveal_txid": "fd2299f68b7491fc037a8234c38bf9e8027465fd908d8c31d1a251dc80523ed3",
+          "block_height": 979101,
+          "genesis_vout0_script_type": "v0_p2wpkh",
+          "genesis_vout0_address": "bc1qhldcjnyhp52940qkscqg7zuq9p9akrv7900n2c",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "0099",
+          "inscription_id": "de9d9b6b789dc91d64551bab6c9bf49ee130bb1c4389f82204908ad2db285cbbi0",
+          "reveal_txid": "de9d9b6b789dc91d64551bab6c9bf49ee130bb1c4389f82204908ad2db285cbb",
+          "block_height": 979121,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pdu3zkvz9ny220ruhxfjwxx2gxum7ta6v5t9tmc9fk5206vyk554s860ld5",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": true
+        },
+        {
+          "cat_id": "0149",
+          "inscription_id": "3c6b92e00617fa293c5e893c660bcbbeb901a316853c42ffc27dcbf5e67122afi0",
+          "reveal_txid": "3c6b92e00617fa293c5e893c660bcbbeb901a316853c42ffc27dcbf5e67122af",
+          "block_height": 979122,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pkgh6k9tn7gae086s67nz0ufdcjsvqn2ldngl98fxc4h7memejkgqlgxl7f",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "0154",
+          "inscription_id": "6647b8bdc1d64e4a552d3a5a503e84fd8e1a9ff2f4088c704eca0023de81ded7i0",
+          "reveal_txid": "6647b8bdc1d64e4a552d3a5a503e84fd8e1a9ff2f4088c704eca0023de81ded7",
+          "block_height": 979121,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pdu3zkvz9ny220ruhxfjwxx2gxum7ta6v5t9tmc9fk5206vyk554s860ld5",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": true
+        },
+        {
+          "cat_id": "0161",
+          "inscription_id": "6947d05865ccc29b2b25f7b53bace71cbf785bcc7129e4bf4fa0cbbb9a99b5c4i0",
+          "reveal_txid": "6947d05865ccc29b2b25f7b53bace71cbf785bcc7129e4bf4fa0cbbb9a99b5c4",
+          "block_height": 979108,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1p82swd59q9drae0qmwt375c3qa5sz7hz975maamph4jjfpy96en6sqajth0",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": true
+        },
+        {
+          "cat_id": "0548",
+          "inscription_id": "525541f74e12ef45a143dc83b4125762f6d3da9c0a88d729f717ac7733c6fe53i0",
+          "reveal_txid": "525541f74e12ef45a143dc83b4125762f6d3da9c0a88d729f717ac7733c6fe53",
+          "block_height": 979126,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pqup05vfq4d09jdxmtgg9szvul6f08t3d7ja5emps0pld8jzqm69q8l55lr",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "0714",
+          "inscription_id": "e2dc932916cb321a43801331690068f183e0e3456c2d6b2a327da278964d5380i0",
+          "reveal_txid": "e2dc932916cb321a43801331690068f183e0e3456c2d6b2a327da278964d5380",
+          "block_height": 979108,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1paxc00a6q0qp6mrt0r3mevzmk3rdm2np0qlv79w500ahkstwq8ncs27al9g",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "0740",
+          "inscription_id": "d25fa7d5cd985cfc0df1137b08196c9f527987c12a357cd00c96deb0953223c1i0",
+          "reveal_txid": "d25fa7d5cd985cfc0df1137b08196c9f527987c12a357cd00c96deb0953223c1",
+          "block_height": 979108,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pclz6ynvy09tjtsawg42hrkevdc2rejfru8pgav3mma65nv94c8ysckjgl6",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "0794",
+          "inscription_id": "3f04705a4f709ffb1b9daa42533a34a7a079ec31ca7cda43b591de52b8890dcfi0",
+          "reveal_txid": "3f04705a4f709ffb1b9daa42533a34a7a079ec31ca7cda43b591de52b8890dcf",
+          "block_height": 979116,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pkwzx7gdmts7z48p0fvhgznqpw0zs9x2mm3lmlqa8n3dlk2pdhzcqc9q6wr",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "0852",
+          "inscription_id": "b6739f2568b164e7351017a24b201174e637b7a24e35f8159cd005974fc8f1f8i0",
+          "reveal_txid": "b6739f2568b164e7351017a24b201174e637b7a24e35f8159cd005974fc8f1f8",
+          "block_height": 979109,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1p7anvqphzc6ra33lsxfc6rrsqywuhjgwy5jvg59wv8h5hvklmzlcqn5arna",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "0869",
+          "inscription_id": "31f1f7560bb81a97383d7015ae6ccaec65e96c74eaeee72e55043678656b95b9i0",
+          "reveal_txid": "31f1f7560bb81a97383d7015ae6ccaec65e96c74eaeee72e55043678656b95b9",
+          "block_height": 979127,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pdu3zkvz9ny220ruhxfjwxx2gxum7ta6v5t9tmc9fk5206vyk554s860ld5",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "0893",
+          "inscription_id": "d456f6dd89ba15b0498b8e342bc7fea71208e3b9004e14d4c95ea9a91befa934i0",
+          "reveal_txid": "d456f6dd89ba15b0498b8e342bc7fea71208e3b9004e14d4c95ea9a91befa934",
+          "block_height": 979111,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pf3yeucnpxalafp3cfmrnp6k5ltukxt8kv7fafzep43mw3haxqgyqu54ta3",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "0930",
+          "inscription_id": "e3308ac92d8f426d2b053c8f340c94910521ab422ff5398ad76a5e9382881235i0",
+          "reveal_txid": "e3308ac92d8f426d2b053c8f340c94910521ab422ff5398ad76a5e9382881235",
+          "block_height": 979108,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pclz6ynvy09tjtsawg42hrkevdc2rejfru8pgav3mma65nv94c8ysckjgl6",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "0992",
+          "inscription_id": "872dc7e33257bc54ca4a440bc2a50237cddc2778733f97bc4618173db92a9268i0",
+          "reveal_txid": "872dc7e33257bc54ca4a440bc2a50237cddc2778733f97bc4618173db92a9268",
+          "block_height": 979127,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pkwzx7gdmts7z48p0fvhgznqpw0zs9x2mm3lmlqa8n3dlk2pdhzcqc9q6wr",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1072",
+          "inscription_id": "79b51f3a896c343f6b8390d365eaab71c7141a8e76023ce7fb3adf26f2af3268i0",
+          "reveal_txid": "79b51f3a896c343f6b8390d365eaab71c7141a8e76023ce7fb3adf26f2af3268",
+          "block_height": 979113,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pkf2zwjk6eh9wh6w65dxsjpay2224j2nvmd8d48fpkvwfj67rrs6s8ftnj7",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1092",
+          "inscription_id": "22fe2a83705532b93b986576f2d0839bd36d120109cef38925b66b267ff52951i0",
+          "reveal_txid": "22fe2a83705532b93b986576f2d0839bd36d120109cef38925b66b267ff52951",
+          "block_height": 979095,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pny3t362xlnnpa9uwfuxzgsj0c3wamacdzvlq4jxnmrxvdqmeyndqcheeky",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1159",
+          "inscription_id": "4aefd3c721f58b0ba63df5fa21f7b6a3afb3b7f28518e7c18ddd4678165907fai0",
+          "reveal_txid": "4aefd3c721f58b0ba63df5fa21f7b6a3afb3b7f28518e7c18ddd4678165907fa",
+          "block_height": 979114,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pdu3zkvz9ny220ruhxfjwxx2gxum7ta6v5t9tmc9fk5206vyk554s860ld5",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": true
+        },
+        {
+          "cat_id": "1164",
+          "inscription_id": "75691c8c75345fe1ced53ee2772a3ebdbe2cfa4d8f0963d85aeb4518169c41d2i0",
+          "reveal_txid": "75691c8c75345fe1ced53ee2772a3ebdbe2cfa4d8f0963d85aeb4518169c41d2",
+          "block_height": 979108,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pfmudngrxsck6accqzjn9rwvsjmw6glkh9qe2gcmgzgzngspue8qqz5u6r5",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1241",
+          "inscription_id": "a3bd82b6eb6072dc954892b248a780b5718869af6836dd79084ae378aea789e6i0",
+          "reveal_txid": "a3bd82b6eb6072dc954892b248a780b5718869af6836dd79084ae378aea789e6",
+          "block_height": 979095,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pny3t362xlnnpa9uwfuxzgsj0c3wamacdzvlq4jxnmrxvdqmeyndqcheeky",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1352",
+          "inscription_id": "fd9a798783479eceeaa32d9205e7af794ef6ec26d6aaf6db544c138f8a10dd1ei0",
+          "reveal_txid": "fd9a798783479eceeaa32d9205e7af794ef6ec26d6aaf6db544c138f8a10dd1e",
+          "block_height": 979114,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pdu3zkvz9ny220ruhxfjwxx2gxum7ta6v5t9tmc9fk5206vyk554s860ld5",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": true
+        },
+        {
+          "cat_id": "1353",
+          "inscription_id": "cf6d3387ae04e489c80652fb6e382c19531e78c28676d61187a93f79bb5cd630i0",
+          "reveal_txid": "cf6d3387ae04e489c80652fb6e382c19531e78c28676d61187a93f79bb5cd630",
+          "block_height": 979108,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1p298sdleavyyt0h0dzyaq3hz7g0m0kwm2hwkw259rfhlmm8m597pqaj9mkp",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1363",
+          "inscription_id": "72151676362ef8781227601ae598a144a561de7511f32066d8c3ab90d70fedcdi0",
+          "reveal_txid": "72151676362ef8781227601ae598a144a561de7511f32066d8c3ab90d70fedcd",
+          "block_height": 979127,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pkf2zwjk6eh9wh6w65dxsjpay2224j2nvmd8d48fpkvwfj67rrs6s8ftnj7",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1425",
+          "inscription_id": "14a00db952dc34aca82cbd9671483ed177ea9e9f9f352cd87aefeb649df5351bi0",
+          "reveal_txid": "14a00db952dc34aca82cbd9671483ed177ea9e9f9f352cd87aefeb649df5351b",
+          "block_height": 979114,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pkwzx7gdmts7z48p0fvhgznqpw0zs9x2mm3lmlqa8n3dlk2pdhzcqc9q6wr",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1429",
+          "inscription_id": "4dae9df93ca565a8497a756e8c1232a2e260209d0f18359cc26c96fd30efa96di0",
+          "reveal_txid": "4dae9df93ca565a8497a756e8c1232a2e260209d0f18359cc26c96fd30efa96d",
+          "block_height": 979115,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pmeh2yzzqcgamqz6fq0we5avrta52la68s830nex6paar4rdtdqlq6fpnsa",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1456",
+          "inscription_id": "5919414e64dd3b4c4a238e6b3b4860ab2da500ecbd8a2ae58cdbd78a85bd780ci0",
+          "reveal_txid": "5919414e64dd3b4c4a238e6b3b4860ab2da500ecbd8a2ae58cdbd78a85bd780c",
+          "block_height": 979127,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pw8qjwpc6ea2mqtcuarncgv0xpl93qusek0mdhu9g896kelayzj7q859d8s",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": true
+        },
+        {
+          "cat_id": "1457",
+          "inscription_id": "f3d638cfea992b5cff53e8b3acbd8c8fa86989d9d47aa308ae6eb38c227aa5f1i0",
+          "reveal_txid": "f3d638cfea992b5cff53e8b3acbd8c8fa86989d9d47aa308ae6eb38c227aa5f1",
+          "block_height": 979118,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pkwzx7gdmts7z48p0fvhgznqpw0zs9x2mm3lmlqa8n3dlk2pdhzcqc9q6wr",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1486",
+          "inscription_id": "5581ce5f30c343501cb2de07446fbdf7c3c0e3e9b10d60e0d14f1d853e237de7i0",
+          "reveal_txid": "5581ce5f30c343501cb2de07446fbdf7c3c0e3e9b10d60e0d14f1d853e237de7",
+          "block_height": 979112,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pw8qjwpc6ea2mqtcuarncgv0xpl93qusek0mdhu9g896kelayzj7q859d8s",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1498",
+          "inscription_id": "5bbf8d5e40b24317467588064b8a80225dfa37cab0de30f0ddd3f82cd109a7edi0",
+          "reveal_txid": "5bbf8d5e40b24317467588064b8a80225dfa37cab0de30f0ddd3f82cd109a7ed",
+          "block_height": 979113,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pdu3zkvz9ny220ruhxfjwxx2gxum7ta6v5t9tmc9fk5206vyk554s860ld5",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1524",
+          "inscription_id": "b4c664edf62981c7828a632307b546a3543451e2d693e58d2138dccc36c922edi0",
+          "reveal_txid": "b4c664edf62981c7828a632307b546a3543451e2d693e58d2138dccc36c922ed",
+          "block_height": 979114,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1p5m63f9qra8xv09ythx28ca24pqqjelpgdrvehq6fpr0f9c8jtpdswlrtdp",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1538",
+          "inscription_id": "1284881afaf79899ccf347aefbfaf450903d450391c8ce71b54351e7fcda4b61i0",
+          "reveal_txid": "1284881afaf79899ccf347aefbfaf450903d450391c8ce71b54351e7fcda4b61",
+          "block_height": 979114,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pw8qjwpc6ea2mqtcuarncgv0xpl93qusek0mdhu9g896kelayzj7q859d8s",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1580",
+          "inscription_id": "39b836fa84e78e1189dba06a72db90cf1d368e1aad39f9790b45ba14b1b76542i0",
+          "reveal_txid": "39b836fa84e78e1189dba06a72db90cf1d368e1aad39f9790b45ba14b1b76542",
+          "block_height": 979108,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1p298sdleavyyt0h0dzyaq3hz7g0m0kwm2hwkw259rfhlmm8m597pqaj9mkp",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1626",
+          "inscription_id": "19778de393d310266f0d2d5b471b9a95ba2a5b9178d00bae3d78676d5a83f647i0",
+          "reveal_txid": "19778de393d310266f0d2d5b471b9a95ba2a5b9178d00bae3d78676d5a83f647",
+          "block_height": 979116,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pkm4r7esv658caaacrurvgkvftzzhcnw8ltd5ega8ryjhm5xmjw5smvapmz",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1680",
+          "inscription_id": "85fafd20d94cef9208d26673cda94e566acfb3223df16de96dc8a65e1026f90ci0",
+          "reveal_txid": "85fafd20d94cef9208d26673cda94e566acfb3223df16de96dc8a65e1026f90c",
+          "block_height": 979108,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pfmudngrxsck6accqzjn9rwvsjmw6glkh9qe2gcmgzgzngspue8qqz5u6r5",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1701",
+          "inscription_id": "d486f08151d917ca810457abc3b27349204059c25adc06ee429a5fb3d802b49di0",
+          "reveal_txid": "d486f08151d917ca810457abc3b27349204059c25adc06ee429a5fb3d802b49d",
+          "block_height": 979111,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pkwzx7gdmts7z48p0fvhgznqpw0zs9x2mm3lmlqa8n3dlk2pdhzcqc9q6wr",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1736",
+          "inscription_id": "98d765788dd2445d97a84c10caa523e0b183aaabe9b583b5e60ff3a37ff3a395i0",
+          "reveal_txid": "98d765788dd2445d97a84c10caa523e0b183aaabe9b583b5e60ff3a37ff3a395",
+          "block_height": 979112,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pf3yeucnpxalafp3cfmrnp6k5ltukxt8kv7fafzep43mw3haxqgyqu54ta3",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1745",
+          "inscription_id": "683cdb0db59a6e0ece561933530a8b2f2d0bb441c394941fcc4e60deaaf5b4ffi0",
+          "reveal_txid": "683cdb0db59a6e0ece561933530a8b2f2d0bb441c394941fcc4e60deaaf5b4ff",
+          "block_height": 979108,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pjtevet50mnhggdhktcdru06qclfxksr3m9xhma7c6dhhr44xr8ysf29zzt",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1748",
+          "inscription_id": "f74d6984d96db0d2f56075d664de38b4ef35f2f75f9fcc344ff5567f5cfce686i0",
+          "reveal_txid": "f74d6984d96db0d2f56075d664de38b4ef35f2f75f9fcc344ff5567f5cfce686",
+          "block_height": 979116,
+          "genesis_vout0_script_type": "v0_p2wpkh",
+          "genesis_vout0_address": "bc1qgvymkzng22n6ls6vxvhmz4daqntgyuhpl9enu5",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": false
+        },
+        {
+          "cat_id": "1784",
+          "inscription_id": "a4142c96e3033c983f1aa3d7e6e56876d71dead32384a9cb24f85633477d5c20i0",
+          "reveal_txid": "a4142c96e3033c983f1aa3d7e6e56876d71dead32384a9cb24f85633477d5c20",
+          "block_height": 979094,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1p9pfyk60athj0mkttdrjq0aghq8mjz6lzp90kkjmplpulv06k6u9qx75pk7",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": true
+        },
+        {
+          "cat_id": "2034",
+          "inscription_id": "acfbf26816873b90160698b7ea21492bab51eeebd80c5b6c94687ae75cdbced6i0",
+          "reveal_txid": "acfbf26816873b90160698b7ea21492bab51eeebd80c5b6c94687ae75cdbced6",
+          "block_height": 979108,
+          "genesis_vout0_script_type": "v1_p2tr",
+          "genesis_vout0_address": "bc1pjtevet50mnhggdhktcdru06qclfxksr3m9xhma7c6dhhr44xr8ysf29zzt",
+          "admitted_on_ord_dropz": true,
+          "listed_on_ord_dropz_at_capture": true
+        }
+      ]
+    },
+    "defect_4_ord_dropz_top_level_rarityTier_overwrites_official_traits0_tier": {
+      "mismatch_count": 983,
+      "total_compared": 2100,
+      "mismatch_pct": 46.81,
+      "mechanism": "ord_dropz_inscriptions_2100.json imports official schrodingercats.xyz Tier into traits[0] ({'trait_type': 'Tier', 'value': ...}), then overwrites top-level rarityTier (used for card badges & tier filters) with a generic 65%/20%/10%/4%/1% statistical bucket that omits Quantum Grail entirely.",
+      "sample_first_25_mismatches": [
+        {
+          "cat_id": "0001",
+          "inscription_id": "1478b2d91e1bfb473bf3b23b3fa567edefae537d1522824d386b5abc16245fdfi0",
+          "official_catalog_tier": "Quantum Grail",
+          "ord_dropz_traits0_tier": "Quantum Grail",
+          "ord_dropz_top_level_rarityTier": "Legendary"
+        },
+        {
+          "cat_id": "0002",
+          "inscription_id": "1478b2d91e1bfb473bf3b23b3fa567edefae537d1522824d386b5abc16245fdfi1",
+          "official_catalog_tier": "Rare",
+          "ord_dropz_traits0_tier": "Rare",
+          "ord_dropz_top_level_rarityTier": "Uncommon"
+        },
+        {
+          "cat_id": "0005",
+          "inscription_id": "1478b2d91e1bfb473bf3b23b3fa567edefae537d1522824d386b5abc16245fdfi4",
+          "official_catalog_tier": "Rare",
+          "ord_dropz_traits0_tier": "Rare",
+          "ord_dropz_top_level_rarityTier": "Uncommon"
+        },
+        {
+          "cat_id": "0010",
+          "inscription_id": "1478b2d91e1bfb473bf3b23b3fa567edefae537d1522824d386b5abc16245fdfi9",
+          "official_catalog_tier": "Uncommon",
+          "ord_dropz_traits0_tier": "Uncommon",
+          "ord_dropz_top_level_rarityTier": "Common"
+        },
+        {
+          "cat_id": "0012",
+          "inscription_id": "1478b2d91e1bfb473bf3b23b3fa567edefae537d1522824d386b5abc16245fdfi11",
+          "official_catalog_tier": "Rare",
+          "ord_dropz_traits0_tier": "Rare",
+          "ord_dropz_top_level_rarityTier": "Uncommon"
+        },
+        {
+          "cat_id": "0014",
+          "inscription_id": "1478b2d91e1bfb473bf3b23b3fa567edefae537d1522824d386b5abc16245fdfi13",
+          "official_catalog_tier": "Legendary",
+          "ord_dropz_traits0_tier": "Legendary",
+          "ord_dropz_top_level_rarityTier": "Epic"
+        },
+        {
+          "cat_id": "0015",
+          "inscription_id": "1478b2d91e1bfb473bf3b23b3fa567edefae537d1522824d386b5abc16245fdfi14",
+          "official_catalog_tier": "Uncommon",
+          "ord_dropz_traits0_tier": "Uncommon",
+          "ord_dropz_top_level_rarityTier": "Common"
+        },
+        {
+          "cat_id": "0020",
+          "inscription_id": "1478b2d91e1bfb473bf3b23b3fa567edefae537d1522824d386b5abc16245fdfi18",
+          "official_catalog_tier": "Epic",
+          "ord_dropz_traits0_tier": "Epic",
+          "ord_dropz_top_level_rarityTier": "Rare"
+        },
+        {
+          "cat_id": "0022",
+          "inscription_id": "822d8ceb52d9b5492652560a20d7aa8a92f673746c5abb82e9a02c6bb0ce855fi0",
+          "official_catalog_tier": "Uncommon",
+          "ord_dropz_traits0_tier": "Uncommon",
+          "ord_dropz_top_level_rarityTier": "Common"
+        },
+        {
+          "cat_id": "0025",
+          "inscription_id": "eb210660e1d6161488160c083968d5c748c9e06ca0d0c36eaf6ae9e3f6b4340ei0",
+          "official_catalog_tier": "Epic",
+          "ord_dropz_traits0_tier": "Epic",
+          "ord_dropz_top_level_rarityTier": "Rare"
+        },
+        {
+          "cat_id": "0026",
+          "inscription_id": "6418a49394c231e1723c3af1a20c7449a344ac7ce9635b1a70baec0d8b2a871ci0",
+          "official_catalog_tier": "Rare",
+          "ord_dropz_traits0_tier": "Rare",
+          "ord_dropz_top_level_rarityTier": "Uncommon"
+        },
+        {
+          "cat_id": "0028",
+          "inscription_id": "fd2299f68b7491fc037a8234c38bf9e8027465fd908d8c31d1a251dc80523ed3i0",
+          "official_catalog_tier": "Rare",
+          "ord_dropz_traits0_tier": "Rare",
+          "ord_dropz_top_level_rarityTier": "Common"
+        },
+        {
+          "cat_id": "0029",
+          "inscription_id": "ebe6959d5441e8fc55f217a1bbb4304270f576d8864908a00d3081814699a78ci0",
+          "official_catalog_tier": "Uncommon",
+          "ord_dropz_traits0_tier": "Uncommon",
+          "ord_dropz_top_level_rarityTier": "Common"
+        },
+        {
+          "cat_id": "0031",
+          "inscription_id": "d1b7a3394c5eccab1582e114d0aa038a764b5683216ce835e2d83a733593c782i0",
+          "official_catalog_tier": "Epic",
+          "ord_dropz_traits0_tier": "Epic",
+          "ord_dropz_top_level_rarityTier": "Rare"
+        },
+        {
+          "cat_id": "0032",
+          "inscription_id": "5f58456713bb786a810cba5671faf2e0b59cf2727fa53eb4ac9703d7cfbf3933i0",
+          "official_catalog_tier": "Uncommon",
+          "ord_dropz_traits0_tier": "Uncommon",
+          "ord_dropz_top_level_rarityTier": "Common"
+        },
+        {
+          "cat_id": "0034",
+          "inscription_id": "b2cbc5a953f1d31c901041f96da61e0e7bce1670bb688a2f02d0cf3c28db6cbbi0",
+          "official_catalog_tier": "Rare",
+          "ord_dropz_traits0_tier": "Rare",
+          "ord_dropz_top_level_rarityTier": "Uncommon"
+        },
+        {
+          "cat_id": "0035",
+          "inscription_id": "a91aa03a762307c1de579c34bb547feb7a3291c7188afcdd5953db9f9eb819f1i0",
+          "official_catalog_tier": "Epic",
+          "ord_dropz_traits0_tier": "Epic",
+          "ord_dropz_top_level_rarityTier": "Rare"
+        },
+        {
+          "cat_id": "0036",
+          "inscription_id": "d01beb554a3ade2526513b9e78ff9f8b4536cdd459ba078658d67ae21c2a5d4ci0",
+          "official_catalog_tier": "Quantum Grail",
+          "ord_dropz_traits0_tier": "Quantum Grail",
+          "ord_dropz_top_level_rarityTier": "Legendary"
+        },
+        {
+          "cat_id": "0037",
+          "inscription_id": "182df107fc41091d9ec5f99512589d843304b5e628f804ffc0da979c832400f4i0",
+          "official_catalog_tier": "Uncommon",
+          "ord_dropz_traits0_tier": "Uncommon",
+          "ord_dropz_top_level_rarityTier": "Common"
+        },
+        {
+          "cat_id": "0038",
+          "inscription_id": "f7e0572d9a09cf936497a2f2f82b702c042a2dc56b61bfa279499388d3a165d6i0",
+          "official_catalog_tier": "Rare",
+          "ord_dropz_traits0_tier": "Rare",
+          "ord_dropz_top_level_rarityTier": "Uncommon"
+        },
+        {
+          "cat_id": "0039",
+          "inscription_id": "aa070e9dafa3548026f0c5c1397bc664a09aec159ed251e93689f9ad3adb51f9i0",
+          "official_catalog_tier": "Uncommon",
+          "ord_dropz_traits0_tier": "Uncommon",
+          "ord_dropz_top_level_rarityTier": "Common"
+        },
+        {
+          "cat_id": "0040",
+          "inscription_id": "547b82be87ead9f30830793f5247d94612ec2fb8aeb02bac294e83252f3ee8fdi0",
+          "official_catalog_tier": "Uncommon",
+          "ord_dropz_traits0_tier": "Uncommon",
+          "ord_dropz_top_level_rarityTier": "Common"
+        },
+        {
+          "cat_id": "0041",
+          "inscription_id": "c6fc3b54ad9df9ec3b0e3d0e44c304d83b8354bbe7fd14858434f792796d0a7ci0",
+          "official_catalog_tier": "Uncommon",
+          "ord_dropz_traits0_tier": "Uncommon",
+          "ord_dropz_top_level_rarityTier": "Common"
+        },
+        {
+          "cat_id": "0044",
+          "inscription_id": "e719d88da893b48f4cbdbabe644c4bd6a7a81788978c0ad1278bf92c3c480443i0",
+          "official_catalog_tier": "Rare",
+          "ord_dropz_traits0_tier": "Rare",
+          "ord_dropz_top_level_rarityTier": "Uncommon"
+        },
+        {
+          "cat_id": "0048",
+          "inscription_id": "1ec46f5d9ef6f48ceae4c5515a4a8381f0004d375ab60a080a5f6734e39b6f5ci0",
+          "official_catalog_tier": "Uncommon",
+          "ord_dropz_traits0_tier": "Uncommon",
+          "ord_dropz_top_level_rarityTier": "Common"
+        }
+      ]
+    },
+    "defect_5_unisat_static_collection_admitted_and_sold_genesis_non_vault": {
+      "collection_id": "schrodinger-cats",
+      "cat_id": "0161",
+      "inscription_id": "6947d05865ccc29b2b25f7b53bace71cbf785bcc7129e4bf4fa0cbbb9a99b5c4i0",
+      "genesis_script_type": "v1_p2tr",
+      "unisat_sold_price_sats": 18880,
+      "unisat_sale_txid": "d653b655546c98fdf38727a33656c833e9af438e7a14e609d60fa583a2297109",
+      "unisat_sale_block_height": 979759
+    }
+  }
+}

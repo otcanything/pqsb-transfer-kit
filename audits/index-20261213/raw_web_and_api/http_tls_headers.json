@@ -1,0 +1,98 @@
+{
+  "schrodingercats_index.html": {
+    "url": "https://schrodingercats.xyz/",
+    "fetched_at_utc": "2026-12-12T20:27:57Z",
+    "http_status": 200,
+    "bytes": 49858,
+    "sha256": "a4d68359549b1389e1b178e6a1236983837de3faf693ce6a2fdcc6bb15062075",
+    "response_headers": {
+      "Date": "Sat, 12 Dec 2026 20:27:57 GMT",
+      "Content-Type": "text/html",
+      "Server": "cloudflare"
+    },
+    "tls_leaf_cert_sha256": "cb002e37d460a6eead73fa17ed0c29b44a644bea5549026763c24441da974e1e"
+  },
+  "schrodingercats_status_2100.json": {
+    "url": "https://schrodingercats.xyz/status.json",
+    "fetched_at_utc": "2026-12-12T20:27:58Z",
+    "http_status": 200,
+    "bytes": 436786,
+    "sha256": "a43f3936bc612665e470a725dcce41585b7d559c6cf776193b5a781fa88e099f",
+    "response_headers": {
+      "Date": "Sat, 12 Dec 2026 20:27:58 GMT",
+      "ETag": "W/\"3b557affa01c2404f9dc736cccf868c0\"",
+      "Content-Type": "application/json",
+      "Server": "cloudflare"
+    },
+    "tls_leaf_cert_sha256": "cb002e37d460a6eead73fa17ed0c29b44a644bea5549026763c24441da974e1e"
+  },
+  "schrodingercats_page_chunk.js": {
+    "url": "https://schrodingercats.xyz/_next/static/chunks/app/page-3239f0835b62e000.js",
+    "fetched_at_utc": "2026-12-12T20:27:58Z",
+    "http_status": 200,
+    "bytes": 630273,
+    "sha256": "083c492b8975db8cc4c1b5b41a8f0b2dd4dd21bf9e5e37ca5a6dd04f1b081ef2",
+    "response_headers": {
+      "Date": "Sat, 12 Dec 2026 20:27:58 GMT",
+      "ETag": "W/\"a615b51ea236c1fd47c7fe71ed238399\"",
+      "Content-Type": "text/javascript",
+      "Server": "cloudflare"
+    },
+    "tls_leaf_cert_sha256": "cb002e37d460a6eead73fa17ed0c29b44a644bea5549026763c24441da974e1e"
+  },
+  "ord_dropz_collection_meta.json": {
+    "url": "https://backend-secondary-market-production.up.railway.app/api/secondary/collections/schrodinger-cats",
+    "fetched_at_utc": "2026-12-12T20:27:59Z",
+    "http_status": 200,
+    "bytes": 153526,
+    "sha256": "bc0528786501ae3df396aebbe17175a41654effd66246b4f1d807223e17262cc",
+    "response_headers": {
+      "Date": "Sat, 12 Dec 2026 20:27:59 GMT",
+      "etag": "W/\"257b6-KF6B15mBay2kwhuynAWqAbcHRhc\"",
+      "Content-Type": "application/json; charset=utf-8",
+      "Server": "railway-hikari"
+    },
+    "tls_leaf_cert_sha256": "3dda5543f6c6f30a4532f859c0da5201e3d7b82b04cfefacba56d16abd6d447d"
+  },
+  "ord_dropz_inscriptions_2100.json": {
+    "url": "https://market-api.ord-dropz.xyz/api/secondary/collections/schrodinger-cats/inscriptions",
+    "fetched_at_utc": "2026-12-12T20:28:00Z",
+    "http_status": 200,
+    "bytes": 2396086,
+    "sha256": "73e3524fd85b392ba5dfe8389aafc2024c47ed77e5c067103ceac2196744035e",
+    "response_headers": {
+      "Date": "Sat, 12 Dec 2026 20:28:00 GMT",
+      "etag": "W/\"248fb6-18sdtaoWY3qbb5t/jMhMK47lm04\"",
+      "Content-Type": "application/json; charset=utf-8",
+      "Server": "cloudflare"
+    },
+    "tls_leaf_cert_sha256": "0444c10964784bf2b3b400e710406da78da550c47e4be2832ad02f0f6c02b377"
+  },
+  "ord_dropz_trades_200.json": {
+    "url": "https://backend-secondary-market-production.up.railway.app/api/secondary/trades/collection/schrodinger-cats?limit=200",
+    "fetched_at_utc": "2026-12-12T20:28:01Z",
+    "http_status": 200,
+    "bytes": 89806,
+    "sha256": "6a8f031b06c71bd440b2a431c34568efa6451311c888c0d36f324aad3baa575f",
+    "response_headers": {
+      "Date": "Sat, 12 Dec 2026 20:28:01 GMT",
+      "etag": "W/\"15ece-vCbRVWZjR/u45Toy4EOiDCoP8LU\"",
+      "Content-Type": "application/json; charset=utf-8",
+      "Server": "railway-hikari"
+    },
+    "tls_leaf_cert_sha256": "3dda5543f6c6f30a4532f859c0da5201e3d7b82b04cfefacba56d16abd6d447d"
+  },
+  "qsi_foxes_manifest.json": {
+    "url": "https://quantumsecureinscription.com/editions/3/data/mint/manifest.json",
+    "fetched_at_utc": "2026-12-12T20:28:05Z",
+    "http_status": 200,
+    "bytes": 6743,
+    "sha256": "53ea453c3db5c0bdb7346de4ab49e78ea2f6463af58e6c64191c6bd30229b2c2",
+    "response_headers": {
+      "Date": "Sat, 12 Dec 2026 20:28:05 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "Server": "Vercel"
+    },
+    "tls_leaf_cert_sha256": "ccdfef8ecbb5864b0b890b6d0a821cebb6efee583c03c0b7417ef311cd1a8b09"
+  }
+}

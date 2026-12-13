@@ -1,0 +1,66 @@
+[
+  {
+    "original_ots": "EVIDENCE_MANIFEST.json.ots",
+    "original_digest_sha256": "a7e68678a86a83b2b827a46fca9e5c7d99ecf9d6144a38b545463266b955a72d",
+    "pending_commitments": [
+      {
+        "calendar_url": "https://alice.btc.calendar.opentimestamps.org",
+        "commitment_hex": "6b18569e1f41ee7e24f0c191f0eb6cbdc4d60078943fb56662151ef02d9c564c9bcd79f53a3dbeb6e0600259"
+      },
+      {
+        "calendar_url": "https://bob.btc.calendar.opentimestamps.org",
+        "commitment_hex": "6b1856a0e90a3d2f52f97976eab465d14ca32bd9e86ebf52079815e0441698f278de977c37de81bc042905c5"
+      }
+    ],
+    "calendar_attestations": [
+      {
+        "url": "https://alice.btc.calendar.opentimestamps.org/timestamp/6b18569e1f41ee7e24f0c191f0eb6cbdc4d60078943fb56662151ef02d9c564c9bcd79f53a3dbeb6e0600259",
+        "http_status": 200,
+        "bytes": 966,
+        "saved_file": "EVIDENCE_MANIFEST.json_alice.btc.calendar.opentimestamps.org_6b18569e1f41.attest.bin",
+        "sha256": "e55ab089e28c646405904ee8e309d7eee027ccb415346601edf3a774f2cae588",
+        "bitcoin_block_height_attested": 979323
+      },
+      {
+        "url": "https://bob.btc.calendar.opentimestamps.org/timestamp/6b1856a0e90a3d2f52f97976eab465d14ca32bd9e86ebf52079815e0441698f278de977c37de81bc042905c5",
+        "http_status": 200,
+        "bytes": 966,
+        "saved_file": "EVIDENCE_MANIFEST.json_bob.btc.calendar.opentimestamps.org_6b1856a0e90a.attest.bin",
+        "sha256": "b37a0c2de0138f1fdd6d1e5353120e586ee4340682ac100fd11db99367e77661",
+        "bitcoin_block_height_attested": 979323
+      }
+    ]
+  },
+  {
+    "original_ots": "ord_dropz_cats_evidence_20261209.zip.ots",
+    "original_digest_sha256": "c86929efdff1cacb3853db4bf482cc177f715910cc8227620213cb3f106448b8",
+    "pending_commitments": [
+      {
+        "calendar_url": "https://alice.btc.calendar.opentimestamps.org",
+        "commitment_hex": "6b1856a2a067e6921db37c4f3e209802d6e9bc173ea2717804b540f3d5336c940dde165bd469451a0a525cf9"
+      },
+      {
+        "calendar_url": "https://bob.btc.calendar.opentimestamps.org",
+        "commitment_hex": "6b1856a4faf2f1ebb94add59bee3e7e5e9138d881b6543ce144f8253c02c61c6020acf0c2fe987407e246ea2"
+      }
+    ],
+    "calendar_attestations": [
+      {
+        "url": "https://alice.btc.calendar.opentimestamps.org/timestamp/6b1856a2a067e6921db37c4f3e209802d6e9bc173ea2717804b540f3d5336c940dde165bd469451a0a525cf9",
+        "http_status": 200,
+        "bytes": 966,
+        "saved_file": "ord_dropz_cats_evidence_20261209.zip_alice.btc.calendar.opentimestamps.org_6b1856a2a067.attest.bin",
+        "sha256": "85d4f29452204e59e2a7447442348686396ca94627a5cdd2eecea4db13cd5e72",
+        "bitcoin_block_height_attested": 979323
+      },
+      {
+        "url": "https://bob.btc.calendar.opentimestamps.org/timestamp/6b1856a4faf2f1ebb94add59bee3e7e5e9138d881b6543ce144f8253c02c61c6020acf0c2fe987407e246ea2",
+        "http_status": 200,
+        "bytes": 966,
+        "saved_file": "ord_dropz_cats_evidence_20261209.zip_bob.btc.calendar.opentimestamps.org_6b1856a4faf2.attest.bin",
+        "sha256": "0027dbca8fc41a84132169d1955fa55abe5ed2ffeb1742e2151446824809ef22",
+        "bitcoin_block_height_attested": 979323
+      }
+    ]
+  }
+]

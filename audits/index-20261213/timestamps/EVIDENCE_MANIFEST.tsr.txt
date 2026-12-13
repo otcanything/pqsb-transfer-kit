@@ -1,0 +1,20 @@
+Using configuration from /usr/ssl/openssl.cnf
+Status info:
+Status: Granted.
+Status description: unspecified
+Failure info: unspecified
+
+TST info:
+Version: 1
+Policy OID: 2.16.840.1.114412.7.1
+Hash Algorithm: sha256
+Message data:
+    0000 - a3 f0 89 a6 2b 7d fe 9e-49 16 f7 6d 81 7a 50 57   ....+}..I..m.zPW
+    0010 - 83 fa 30 7b b9 d8 de 01-04 40 de 3a 3a 7b 30 90   ..0{.....@.::{0.
+Serial number: 0x640D5C6C578E873C7A2F615CC057177B
+Time stamp: Dec 13 15:19:20 2026 GMT
+Accuracy: unspecified
+Ordering: no
+Nonce: unspecified
+TSA: unspecified
+Extensions:
