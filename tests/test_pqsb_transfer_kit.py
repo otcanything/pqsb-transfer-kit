@@ -497,6 +497,32 @@ class TestPqsbTransferKitStandalone(unittest.TestCase):
             )
             self.assertEqual(m_open.call_count, 0)
 
+    def test_13_high_level_pure_python_solve_emits_stderr_notice(self) -> None:
+        v_src = derive_tag_lock_vault_from_seed(bytes(range(32)), level=80, network="main")
+        v_dst = derive_tag_lock_vault_from_seed(bytes(range(32, 64)), level=80, network="main")
+        err_buf = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with (
+                mock.patch("pqsb_transfer_kit.transfer_core.discover_native_solver", return_value=None),
+                mock.patch.object(TagLock, "search_python", return_value=(None, 2_000_000)) as m_search,
+                mock.patch("sys.stderr", err_buf),
+            ):
+                with self.assertRaises(TransferKitSafetyError):
+                    rotate_vault(
+                        vault_doc=v_src,
+                        vault_txid="11" * 32,
+                        vault_vout=0,
+                        vault_amount=5000,
+                        new_vault_address=v_dst["address"],
+                        solve=True,
+                        max_python_tries=2_000_000,
+                        reservations_dir=Path(tmpdir),
+                        allow_offline=True,
+                    )
+                self.assertEqual(m_search.call_count, 1)
+                self.assertIsNotNone(m_search.call_args.kwargs.get("progress_callback"))
+        self.assertIn("pure-Python single-core reference solver on Level-80", err_buf.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

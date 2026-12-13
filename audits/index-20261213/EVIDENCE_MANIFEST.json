@@ -1,7 +1,7 @@
 {
   "schema": "otcanything-forensic-manifest/v2",
-  "created_at_utc": "2026-12-13T15:19:18Z",
-  "file_count": 197,
+  "created_at_utc": "2026-12-13T16:20:00Z",
+  "file_count": 201,
   "verified_tx_merkle_proofs": {
     "1284881afaf79899ccf347aefbfaf450903d450391c8ce71b54351e7fcda4b61": {
       "block_height": 979114,
@@ -206,12 +206,12 @@
       "sha256": "489abbba178bcd947766f5c0c34d63a5b7184aab1066c6b2f22d82e1f36e2da3"
     },
     "README.md": {
-      "bytes": 3876,
-      "sha256": "3138cffadaa307b923330e2d8f29a9e3344f3c3b4938b6c173dcb3440333ae37"
+      "bytes": 4009,
+      "sha256": "c870eed0e8289206a8457fd04bbb699d522588c7bdaa9ddae5da175f59a23c7b"
     },
     "VERIFY_EVIDENCE.py": {
-      "bytes": 10950,
-      "sha256": "e9ece921b611d056ea1fc7c8e2e17f3338c0572a35ef4690498367a70c138c2a"
+      "bytes": 14696,
+      "sha256": "18b2477275538b3498e532a4848cde511ffc374cd214431487fa79267c8b01eb"
     },
     "blockchain_proofs/1284881afaf79899ccf347aefbfaf450903d450391c8ce71b54351e7fcda4b61.hex": {
       "bytes": 1452,
@@ -629,6 +629,10 @@
       "bytes": 160,
       "sha256": "fcdd4200f5e774e789dedba3ba8a8cfd71b7052a374c90b15da10ebea1f95933"
     },
+    "blockchain_proofs/979323_header.hex": {
+      "bytes": 161,
+      "sha256": "6d8fddf2e0562422dcd4fac48b61f5a9c0ef1614b01fb028798f5ad059f99444"
+    },
     "blockchain_proofs/979361_header.hex": {
       "bytes": 160,
       "sha256": "a5b5ab48831a425a45e742c9d8208a68a127802ed1c4c7a800ad0ae728e3815f"
@@ -936,6 +940,18 @@
     "dec09_ots_upgraded/EVIDENCE_MANIFEST.json_bob.btc.calendar.opentimestamps.org_6b1856a0e90a.attest.bin": {
       "bytes": 966,
       "sha256": "b37a0c2de0138f1fdd6d1e5353120e586ee4340682ac100fd11db99367e77661"
+    },
+    "dec09_ots_upgraded/dec09_EVIDENCE_MANIFEST.json": {
+      "bytes": 17580,
+      "sha256": "a7e68678a86a83b2b827a46fca9e5c7d99ecf9d6144a38b545463266b955a72d"
+    },
+    "dec09_ots_upgraded/dec09_EVIDENCE_MANIFEST.json.tsr": {
+      "bytes": 6008,
+      "sha256": "a95a99fad1a98583628c741b5a298ac0d3468b741585ad0dedd5560c2d63fa88"
+    },
+    "dec09_ots_upgraded/dec09_EVIDENCE_MANIFEST.upgraded_block_979323.ots": {
+      "bytes": 2300,
+      "sha256": "0fc53d15a1699d0c53f82be2cf332792a023758c7116f05e3e5db365f6dbcdfe"
     },
     "dec09_ots_upgraded/dec09_ots_attestation_report.json": {
       "bytes": 3212,

@@ -922,7 +922,13 @@ class PinLock:
         last_sig = der_sig(*ecdsa_sign(self.key, dig[-1]))
         return [last_sig] + [x for grp in reversed(groups) for x in grp] + [self.script]
 
-    def search_python(self, tx: RawTx, amount: int, max_tries: int | None = None) -> tuple[list[tuple[int, int]] | None, int]:
+    def search_python(
+        self,
+        tx: RawTx,
+        amount: int,
+        max_tries: int | None = None,
+        progress_callback=None,
+    ) -> tuple[list[tuple[int, int]] | None, int]:
         tries = 0
         first = min(range(self.h), key=lambda i: self.D[i])
         n_pref, prefixes = pqsb_near_keys(self._table()[1], pqsb_bounds(self.D[first])[1])
@@ -948,6 +954,8 @@ class PinLock:
                     sol = self.try_tx(tx, amount)
                     if sol and self.items_ok(tx, amount, sol):
                         return sol, tries
+                if progress_callback is not None and (tries & 0xFFFFF) == 0:
+                    progress_callback(tries)
                 if max_tries is not None and tries >= max_tries:
                     tx.locktime = lt
                     return None, tries
@@ -1349,7 +1357,13 @@ class TagLock:
             + [self.script]
         )
 
-    def search_python(self, tx: RawTx, amount: int, max_tries: int | None = None) -> tuple[list[tuple[int, int]] | None, int]:
+    def search_python(
+        self,
+        tx: RawTx,
+        amount: int,
+        max_tries: int | None = None,
+        progress_callback=None,
+    ) -> tuple[list[tuple[int, int]] | None, int]:
         tries = 0
         first = min(range(self.h), key=lambda i: self.D[i])
         n_pref, prefixes = pqsb_near_keys(self._table()[1], pqsb_bounds(self.D[first])[1])
@@ -1375,6 +1389,8 @@ class TagLock:
                     sol = self.try_tx(tx, amount)
                     if sol and self.items_ok(tx, amount, sol):
                         return sol, tries
+                if progress_callback is not None and (tries & 0xFFFFF) == 0:
+                    progress_callback(tries)
                 if max_tries is not None and tries >= max_tries:
                     tx.locktime = lt
                     return None, tries

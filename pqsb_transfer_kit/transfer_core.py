@@ -8,6 +8,8 @@ import json
 import os
 from pathlib import Path
 import struct
+import sys
+import time
 from typing import Callable
 import urllib.error
 import urllib.request
@@ -707,7 +709,41 @@ def _execute_vault_transfer(
                 vin0_witness = lock.witness(tx, v_amt, sol)
                 solver_used = f"native:{os.path.basename(native_bin)}"
             else:
-                sol, solve_tries = lock.search_python(tx, v_amt, max_tries=max_python_tries)
+                lock_level = lock.level_number()
+                progress_cb = None
+                if lock_level >= 72 and (max_python_tries is None or max_python_tries > 1_048_576):
+                    lock_kind = (
+                        "p2wsh-tags (~1.86e8 expected tries at Level-80)"
+                        if isinstance(lock, TagLock)
+                        else "p2wsh-pins (~3.75e9 expected tries at Level-80)"
+                    )
+                    sys.stderr.write(
+                        f"[pqsb-transfer] Notice: running pure-Python single-core reference solver on Level-{lock_level} {lock_kind} "
+                        "(no --solver binary provided). Expect minutes to hours in pure Python; "
+                        "for sub-second GPU solving, pass --solver /path/to/qsb_solver or browser WebGPU (--solved-sequence / --solved-locktime).\n"
+                    )
+                    sys.stderr.flush()
+                    t_start = time.monotonic()
+                    t_last = [t_start]
+
+                    def _report_progress(done_tries: int) -> None:
+                        now = time.monotonic()
+                        if now - t_last[0] >= 5.0:
+                            elapsed = max(now - t_start, 1e-6)
+                            rate = done_tries / elapsed
+                            sys.stderr.write(
+                                f"[pqsb-transfer] pure-Python solver progress: {done_tries:,} tries ({rate:,.0f} tries/s)...\n"
+                            )
+                            sys.stderr.flush()
+                            t_last[0] = now
+
+                    progress_cb = _report_progress
+                sol, solve_tries = lock.search_python(
+                    tx,
+                    v_amt,
+                    max_tries=max_python_tries,
+                    progress_callback=progress_cb,
+                )
                 if not sol:
                     raise TransferKitSafetyError(
                         f"Python fallback solver did not find a valid nonce within {solve_tries} tries. "

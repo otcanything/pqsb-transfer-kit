@@ -207,7 +207,7 @@ def main() -> int:
     assert mismatch_cnt == 983, f"Expected 983 rarityTier mismatches, got {mismatch_cnt}"
     print("[PASS] Verified 983 / 2,100 (46.81%) Ord Dropz rarityTier vs official traits[0].Tier mismatches")
 
-    # 4. Cross-platform OpenSSL RFC 3161 TSA signature verification
+    # 4. Cross-platform OpenSSL RFC 3161 TSA signature verification (Dec 13 & Dec 9)
     ossl = shutil.which("openssl") or (
         r"C:\Program Files\Git\usr\bin\openssl.exe"
         if Path(r"C:\Program Files\Git\usr\bin\openssl.exe").is_file()
@@ -215,15 +215,93 @@ def main() -> int:
     )
     ca = find_ca_bundle()
     tsr = ROOT / "timestamps" / "EVIDENCE_MANIFEST.json.tsr"
+    dec09_em = ROOT / "dec09_ots_upgraded" / "dec09_EVIDENCE_MANIFEST.json"
+    dec09_tsr = ROOT / "dec09_ots_upgraded" / "dec09_EVIDENCE_MANIFEST.json.tsr"
     if ossl and ca and tsr.is_file():
         out = subprocess.check_output(
             [ossl, "ts", "-verify", "-data", str(ROOT / "EVIDENCE_MANIFEST.json"), "-in", str(tsr), "-CAfile", str(ca)],
             stderr=subprocess.STDOUT,
         ).decode("utf-8", errors="replace").strip()
         assert "Verification: OK" in out, out
-        print(f"[PASS] OpenSSL RFC 3161 DigiCert TSA verify: {out}")
+        print(f"[PASS] OpenSSL RFC 3161 DigiCert TSA verify (2026-12-13): {out}")
+        if dec09_em.is_file() and dec09_tsr.is_file():
+            out09 = subprocess.check_output(
+                [ossl, "ts", "-verify", "-data", str(dec09_em), "-in", str(dec09_tsr), "-CAfile", str(ca)],
+                stderr=subprocess.STDOUT,
+            ).decode("utf-8", errors="replace").strip()
+            assert "Verification: OK" in out09, out09
+            print(f"[PASS] OpenSSL RFC 3161 DigiCert TSA verify (2026-12-09): {out09}")
     else:
         print(f"[WARN] Skipped OpenSSL RFC 3161 check (openssl={bool(ossl)}, ca_bundle={ca})")
+
+    # 5. Offline Bitcoin OpenTimestamps (.ots) Merkle verification against Block #979,323 80-byte PoW Header
+    ots_magic_v1 = b"\x00OpenTimestamps\x00\x00Proof\x00\xbf\x89\xe2\xe8\x84\xe8\x92\x94\x01\x08"
+    dec13_ots = (ROOT / "timestamps" / "EVIDENCE_MANIFEST.json.ots").read_bytes()
+    assert dec13_ots.startswith(ots_magic_v1), "Invalid OTS v1 magic header on timestamps/EVIDENCE_MANIFEST.json.ots"
+    assert dec13_ots[33:65] == hashlib.sha256((ROOT / "EVIDENCE_MANIFEST.json").read_bytes()).digest()
+
+    def _ots_varuint(buf: bytes, p: int) -> tuple[int, int]:
+        val, shift = 0, 0
+        while True:
+            b0 = buf[p]
+            p += 1
+            val |= (b0 & 0x7F) << shift
+            if not (b0 & 0x80):
+                return val, p
+            shift += 7
+
+    def _ots_eval(buf: bytes, p: int, cur: bytes, attestations: list[tuple[int, bytes]]) -> int:
+        d = cur
+        while p < len(buf):
+            tag = buf[p]
+            if tag == 0xFF:
+                p = _ots_eval(buf, p + 1, d, attestations)
+                continue
+            p += 1
+            if tag == 0xF0:
+                ln, p = _ots_varuint(buf, p)
+                d = d + buf[p:p + ln]
+                p += ln
+            elif tag == 0xF1:
+                ln, p = _ots_varuint(buf, p)
+                d = buf[p:p + ln] + d
+                p += ln
+            elif tag == 0x08:
+                d = hashlib.sha256(d).digest()
+            elif tag == 0x00:
+                att_type = buf[p:p + 8]
+                p += 8
+                ln, p = _ots_varuint(buf, p)
+                payload = buf[p:p + ln]
+                p += ln
+                if att_type == bytes.fromhex("0588960d73d71901"):
+                    bh, _ = _ots_varuint(payload, 0)
+                    attestations.append((bh, d))
+                return p
+            else:
+                raise AssertionError(f"Unsupported OTS op 0x{tag:02x}")
+        return p
+
+    dec09_em_bytes = dec09_em.read_bytes()
+    dec09_sha = hashlib.sha256(dec09_em_bytes).digest()
+    assert dec09_sha.hex() == "a7e68678a86a83b2b827a46fca9e5c7d99ecf9d6144a38b545463266b955a72d"
+    dec09_ots = (ROOT / "dec09_ots_upgraded" / "dec09_EVIDENCE_MANIFEST.upgraded_block_979323.ots").read_bytes()
+    assert dec09_ots.startswith(ots_magic_v1) and dec09_ots[33:65] == dec09_sha
+    btc_atts: list[tuple[int, bytes]] = []
+    _ots_eval(dec09_ots, 65, dec09_sha, btc_atts)
+    hdr_979323 = bytes.fromhex((chain_dir / "979323_header.hex").read_text(encoding="utf-8").strip())
+    assert len(hdr_979323) == 80 and verify_pow_target(hdr_979323)
+    assert dsha256(hdr_979323)[::-1].hex() == "00000000000000000001e8f85851276cd6293ea3abbcb42030a5fe29704056d4"
+    assert len(btc_atts) >= 2 and all(bh == 979323 and root == hdr_979323[36:68] for bh, root in btc_atts)
+    dec09_files = json.loads(dec09_em_bytes.decode("utf-8"))["files"]
+    for pinned_rel in (
+        "blockchain_proofs/ffe72921_i0_cat0558_lost.png",
+        "blockchain_proofs/ffe72921_i1_cat0576_real.png",
+        "blockchain_proofs/26062fec_i0_corrupted.bin",
+        "blockchain_proofs/19778de3_i0_corrupted.bin",
+    ):
+        assert dec09_files[pinned_rel]["sha256"] == manifest["files"][pinned_rel]["sha256"]
+    print("[PASS] Verified Bitcoin OpenTimestamps (.ots) Merkle chain -> Mainnet Block #979,323 80-byte PoW Header")
 
     print("ALL CRYPTOGRAPHIC & FORENSIC PROOFS VERIFIED OFFLINE.")
     return 0

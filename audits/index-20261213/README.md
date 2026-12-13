@@ -19,7 +19,7 @@ Third-party Ordinals marketplaces (**Ord Dropz** and **UniSat**) index static co
 
 1. **Bitcoin L1 80-Byte PoW Block Headers & Merkle Inclusion Proofs**: `blockchain_proofs/` (`49` raw SegWit transactions + Merkle branches + `24` 80-byte Bitcoin block headers).
 2. **DigiCert RFC 3161 Qualified PKI Timestamp**: `timestamps/EVIDENCE_MANIFEST.json.tsr` (`openssl ts -verify` = `Verification: OK`).
-3. **Bitcoin OpenTimestamps (`.ots`)**: `timestamps/EVIDENCE_MANIFEST.json.ots` + upgraded Dec 9 proofs in `dec09_ots_upgraded/` anchored in Bitcoin mainnet block `#979,323`.
+3. **Bitcoin OpenTimestamps (`.ots`)**: `timestamps/EVIDENCE_MANIFEST.json.ots` + full offline-verifiable upgraded proof `dec09_ots_upgraded/dec09_EVIDENCE_MANIFEST.upgraded_block_979323.ots` (`dec09_EVIDENCE_MANIFEST.json` -> Bitcoin mainnet block `#979,323` 80-byte PoW `merkle_root`, verified automatically by `VERIFY_EVIDENCE.py`).
 
 ## Run 100% Offline Verification (Zero Third-Party Dependencies)
 
